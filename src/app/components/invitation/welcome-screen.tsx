@@ -1,10 +1,20 @@
-'use client';
+"use client";
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState } from 'react';
 import Image from 'next/image';
 
-export default function WelcomeScreen() {
+// Definimos la interfaz para recibir onEnter
+interface WelcomeScreenProps {
+  onEnter: () => void;
+}
+
+export default function WelcomeScreen({ onEnter }: WelcomeScreenProps) {
   const [isOpen, setIsOpen] = useState(false);
+
+  const handleEnter = () => {
+    setIsOpen(true); // Cierra la cortina
+    onEnter();       // Avisa al Page.tsx para que arranque la música
+  };
 
   return (
     <AnimatePresence>
@@ -12,11 +22,9 @@ export default function WelcomeScreen() {
         <motion.div
           exit={{ opacity: 0 }}
           transition={{ duration: 1, ease: "easeInOut" }}
-          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#fdfcf9]" // Fondo crema de tu web
+          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#fdfcf9]"
         >
           <div className="flex flex-col items-center space-y-8">
-            
-            {/* Logo con animación de entrada suave */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -28,11 +36,10 @@ export default function WelcomeScreen() {
                 alt="Festa Logo"
                 fill
                 priority
-                className="object-contain grayscale contrast-125 opacity-80" // Lo hace ver más elegante/editorial
+                className="object-contain grayscale contrast-125 opacity-80"
               />
             </motion.div>
 
-            {/* Texto minimalista */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -44,13 +51,12 @@ export default function WelcomeScreen() {
               </p>
             </motion.div>
 
-            {/* Botón Estilo Editorial */}
             <motion.button
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 1, duration: 1 }}
               whileHover={{ letterSpacing: "0.3em" }}
-              onClick={() => setIsOpen(true)}
+              onClick={handleEnter} // Llamamos a nuestra nueva función
               className="mt-8 px-12 py-3 border border-gray-200 text-gray-500 text-[11px] uppercase tracking-[0.2em] transition-all duration-500 ease-in-out hover:bg-gray-50"
             >
               Ingresar
